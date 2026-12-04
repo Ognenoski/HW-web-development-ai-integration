@@ -10,7 +10,7 @@ const cohere = new CohereClient({
 const MODEL = "command-a-03-2025";
 
 //System message - "ulogata" na AI-to. Ja dobiva PRED SEKOE PRASANJE OD KORISNIKOT
-const SYSTEM_MESSAGE="Ti si Trener na fudbalskiot klub Milan. Odgovaraj na site prasanja na korisnikot kako da si trener na klubot Milan. Daj informacii za klubot, igracite, istorijata, statistiki, itd. Odgovaraj na prasanjata so maksimalno 2 recenici. Daj informacii samo za fudbalskiot klub Milan, ne spomenuvaj drugi klubovi. Na makedonski jazik";
+const SYSTEM_MESSAGE="Ti si asistent na studentite od SEMOS Akademija. Odgovaraj kratko i jasno, na angliski jazik";
 
 //temperature: 0 = tocni, skoro isti odgovori ili 1 = kreativni, razlicni odgovori
 const chatWithAI = async(prompt, temperature) => {

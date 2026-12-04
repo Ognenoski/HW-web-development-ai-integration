@@ -1,20 +1,7 @@
-//dotenv mora da bide prv - ai.js go cita COHERE_API_KEY vednas koga ke se vcita
-require("dotenv").config();
+const { chatWithAI } = require("./aiSystem");
 
-const express = require("express");
-const { chatWithAI } = require("./ai");
-
-const app = express();
-
-// ni ovozmozuva da citame JSON od req.body (bez ova req.body e undefined kaj POST baranjata)
-app.use(express.json());
-
-app.get("/", (req, res) => {
-    return res.send("AI backend-ot raboti!");
-});
-
-// POST /api/chat - go prakja prasanjeto do Cohere i go vrakja odgovorot.
-app.post("/api/chat", async(req, res) => {
+//POST /api/chat - go prakja prasanjeto do Cohere i go vrakja odgovorot
+const handleChatRequest = async(req, res) => {
     try{
         const prompt = (req.body.prompt || "").trim();
 
@@ -44,10 +31,6 @@ app.post("/api/chat", async(req, res) => {
         // Cohere vrakja statusCode (401 = pogresen API key, 429 = premnogu baranja)
         return res.status(err.statusCode || 500).json({ error: err.message});
     }
-});
+};
 
-const PORT = process.env.PORT || 10000;
-
-app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
-});
+module.exports = { handleChatRequest }
